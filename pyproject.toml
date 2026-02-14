@@ -1,17 +1,16 @@
 [project]
-name = "Context9"
+name = "iflow-mcp_prism-shadow-context9"
 version = "0.1.0"
 description = "MCP server for reading docs from GitHub"
 readme = "README.md"
 requires-python = ">=3.10"
-license = {text = "Apache-2.0"}
+license = "Apache-2.0"
 authors = [
     {name = "Dictria", email = "hypercarrot879072@gmail.com"}
 ]
 classifiers = [
     "Development Status :: 4 - Beta",
     "Intended Audience :: Developers",
-    "License :: OSI Approved :: Apache Software License",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
@@ -48,7 +47,14 @@ dev = [
 ]
 
 [project.scripts]
-context9 = "context9.server:main"
+iflow-mcp_prism-shadow-context9 = "context9.server:main"
+
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["context9*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
@@ -61,4 +67,3 @@ python_functions = "test_*"
 ignore = ["E722"]
 # Ignore E712 (comparison to False) in test files
 per-file-ignores = { "tests/**/*.py" = ["E712"] }
-
